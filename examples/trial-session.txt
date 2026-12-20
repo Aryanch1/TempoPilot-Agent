@@ -1,0 +1,80 @@
+$ python desktop/cli.py "remember my workday starts at 8am"
+[offline demo mode] plan: Use memory
+Saved: workday starts at 8:00. Verified in memory.
+
+$ python desktop/cli.py "add dentist tomorrow at 2pm for 45 minutes"
+[offline demo mode] plan: Parse time, check conflicts, save event, verify in store
+Added event 'dentist' on Mon Dec 21, 2:00 PM. Verified in your calendar.
+
+$ python desktop/cli.py "schedule team call friday at 10:30am"
+[offline demo mode] plan: Parse time, check conflicts, save event, verify in store
+Added event 'team call' on Fri Dec 25, 10:30 AM. Verified in your calendar.
+
+$ python desktop/cli.py "remind me every weekday at 9am to stand up and stretch"
+[offline demo mode] plan: Parse time, check conflicts, save reminder, verify in store
+Added reminder 'stand up and stretch' on Mon Dec 21, 9:00 AM, repeating weekdays. Verified in your calendar.
+
+$ python desktop/cli.py "add haircut tomorrow at 2:30pm"
+[offline demo mode] plan: Parse time, check conflicts, save event, verify in store
+Conflict found. Adding 'haircut' overlaps 'dentist' at Mon Dec 21, 2:00 PM. Approving books both. I put it in the approval inbox as request 5. Say approve 5 to book both, or reject 5.
+
+$ python desktop/cli.py "approvals"
+[offline demo mode] plan: Use approval_inbox
+Waiting for your yes:
+  Request 5 [medium risk] Adding 'haircut' overlaps 'dentist' at Mon Dec 21, 2:00 PM. Approving books both. Expires Tue Dec 22, 2:33 PM.
+
+$ python desktop/cli.py "reject 5"
+[offline demo mode] plan: Use approval_inbox
+Rejected request 5. Nothing changed. Verified.
+
+$ python desktop/cli.py "today"
+[offline demo mode] plan: Use agenda
+Sunday Dec 20
+  Nothing scheduled. The day is yours.
+
+$ python desktop/cli.py "tomorrow"
+[offline demo mode] plan: Use agenda
+Monday Dec 21
+  09:00 AM to 10:00 AM  stand up and stretch (reminder, repeats weekdays)
+  02:00 PM to 02:45 PM  dentist (event)
+
+$ python desktop/cli.py "free time tomorrow"
+[offline demo mode] plan: Use free_slots
+Free blocks of 30+ minutes on Monday Dec 21:
+  08:00 AM to 09:00 AM (60 minutes)
+  10:00 AM to 02:00 PM (240 minutes)
+  02:45 PM to 05:00 PM (135 minutes)
+
+$ python desktop/cli.py "find 90 minutes tomorrow"
+[offline demo mode] plan: Use free_slots
+Free blocks of 90+ minutes on Monday Dec 21:
+  10:00 AM to 02:00 PM (240 minutes)
+  02:45 PM to 05:00 PM (135 minutes)
+
+$ python desktop/cli.py "follow up with Sam about the invoice"
+[offline demo mode] plan: Use followups
+Tracking follow up: Sam about the invoice. It stays open until you close it. Verified.
+
+$ python desktop/cli.py "briefing"
+[offline demo mode] plan: Use briefing
+Daily briefing
+Sunday Dec 20
+  Nothing scheduled. The day is yours.
+First free block today: 08:00 AM to 05:00 PM.
+Open follow ups: 1
+  Sam about the invoice
+Approvals waiting: 0
+
+$ python desktop/cli.py "conflicts"
+[offline demo mode] plan: Use conflicts
+No conflicts in the next 14 days. Your calendar is clean.
+
+$ python desktop/cli.py "what is the capital of France"
+[offline demo mode] plan: Use demo
+Offline demo mode: no working Gemini key is available, so I will not invent an answer to that. Every calendar tool still works. Try help, today, or add dentist tomorrow at 2pm. Set GEMINI_API_KEY for live answers.
+
+$ python desktop/cli.py "preferences"
+[offline demo mode] plan: Use memory
+Saved preferences:
+  workday_start: 8
+
